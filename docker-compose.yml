@@ -1,0 +1,26 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    environment:
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      WEBUI_SECRET_KEY: "${WEBUI_SECRET_KEY:-replace-with-a-long-random-secret}"
+      ENABLE_OPENAI_API: "${ENABLE_OPENAI_API:-true}"
+      OPENAI_API_BASE_URLS: "${OPENAI_API_BASE_URLS:-https://openrouter.ai/api/v1}"
+      OPENAI_API_KEYS: "${OPENAI_API_KEYS:-}"
+      ENABLE_BASE_MODELS_CACHE: "${ENABLE_BASE_MODELS_CACHE:-true}"
+      AIOHTTP_CLIENT_TIMEOUT_MODEL_LIST: "${AIOHTTP_CLIENT_TIMEOUT_MODEL_LIST:-20}"
+      TASK_MODEL: "${TASK_MODEL:-qwen3.5:4b}"
+      TASK_MODEL_EXTERNAL: "${TASK_MODEL_EXTERNAL:-moonshotai/kimi-k2.5}"
+      DEFAULT_MODELS: "${DEFAULT_MODELS:-qwen3.5:4b}"
+      DEFAULT_PINNED_MODELS: "${DEFAULT_PINNED_MODELS:-qwen3.5:4b,moonshotai/kimi-k2.5}"
+    ports:
+      - "${OPEN_WEBUI_PORT:-3000}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - open_webui_data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  open_webui_data:
